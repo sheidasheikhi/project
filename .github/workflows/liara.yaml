@@ -1,0 +1,20 @@
+name: Deploy to Liara
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Deploy to Liara
+        uses: liara-cloud/github-action@v1
+        with:
+          app-name: APP_NAME
+          token: ${{ secrets.LIARA_API_TOKEN }}
